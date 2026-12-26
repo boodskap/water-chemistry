@@ -23,6 +23,20 @@ constexpr uint16_t REFERENCES_INPUT = 2 << 12 | 4 << 9;  // one reference agains
 constexpr uint16_t NTC_INPUT = 4 << 12 | 2 << 9;        // thermistor against ground, +-2.048 V
 constexpr uint16_t SUPPLY_INPUT = 5 << 12 | 1 << 9;     // 3V3 against ground, +-4.096 V
 
+// What is kept of the calibration. It stands above the first function because the Arduino IDE needs it there.
+struct Calibration {
+  uint32_t version = 1;
+  chem::PhCalibration ph;
+  float cell = 1;        // cell constant of the conductivity probe
+  float orpOffsetMv = 0;
+  int32_t phDone = 0, usDone = 0, orpDone = 0;  // the settings that were dealt with
+  uint32_t refused = 0;  // one bit for each that did not work
+};
+struct SavedCalibration {
+  Calibration calibration;
+  uint32_t check;
+};
+
 void pull(uint8_t pin) { digitalWrite(pin, LOW); pinMode(pin, OUTPUT); }
 void release(uint8_t pin) { pinMode(pin, INPUT); }  // the resistor on the board pulls it up
 void busWait() { delayMicroseconds(8); }
@@ -147,18 +161,6 @@ float waterShare() {
 
 // ---------- Calibration, kept in the chip's flash ----------
 
-struct Calibration {
-  uint32_t version = 1;
-  chem::PhCalibration ph;
-  float cell = 1;        // cell constant of the conductivity probe
-  float orpOffsetMv = 0;
-  int32_t phDone = 0, usDone = 0, orpDone = 0;  // the settings that were dealt with
-  uint32_t refused = 0;  // one bit for each that did not work
-};
-struct SavedCalibration {
-  Calibration calibration;
-  uint32_t check;
-};
 constexpr const char* CALIBRATION_FILE = "/chemistry";
 Calibration calibration;
 
