@@ -2,8 +2,8 @@
 
 A small solar box that you can print and build yourself. Probes on cables hang from it into the water and measure **pH, conductivity, ORP (redox) and temperature**. It sends the readings by LoRa to a [receiver](https://github.com/boodskap/lora-receiver) or to a LoRaWAN gateway, and the receiver can pass them on to [Boodskap](https://boodskap.io), an IoT platform.
 
-> [!IMPORTANT]
-> This is a proof of concept. The program compiles for the board and its arithmetic is tested on a computer, but nothing has been printed, wired or put in water yet. Have someone qualified check the design, the wiring and the fitting before you use it. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
 **Who it is for:** fish and shrimp farms, hydroponics and greenhouses, irrigation, cooling towers and boiler rooms, effluent and sewage treatment, textile and dye works, food plants (utility water only), rainwater and lake projects, schools and laboratories. It shows how water changes over days, where nobody measures more than once a week.
 
