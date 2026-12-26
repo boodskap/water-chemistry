@@ -48,6 +48,10 @@ flowchart LR
 
 The pictures are drawn from the 3D model, with the pole and the cables shown short and without the probes at their ends. They show the [circuit board](#circuit-board); a hand-wired unit has loose boards instead. Small details on the bought parts are simplified, and yours may look different.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 ## How it works
 
 **pH and ORP.** A pH probe is a tiny battery that gives about 59 mV for each step of pH, through glass that lets almost no current pass. An ORP probe gives a voltage between a platinum tip and its reference. Four amplifiers that take next to no current pass both on to a 16-bit converter.
@@ -216,9 +220,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free.
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [further up, beside the other pictures of the product](#how-it-fits-together).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
 
