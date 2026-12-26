@@ -1,0 +1,73 @@
+{
+ "title": "Hard tug on the front probe",
+ "format": "5.159",
+ "target": 2,
+ "body": "shelf",
+ "inputs": [],
+ "partMaterial": "ASA",
+ "madeFor": {
+  "loads": "source=d1fu2x1r2166136261;axis=z;parts=33ng9,3,3 4q21q,1,0 5gjkq,1,0 acm94,1,0 ddtuj,1,0 f15ex,1,0 fw2b1,1,1 i603r,1,0 mjtdy,1,1 n3jws,1,0 ojxsz,1,1 rvfg0,1,0 s5nhg,3,3 stak5,1,0 uojy0,5,0 xkjmi,1,1 xv9kv,3,0;33ng9:contact=-45,45,-28.3,-7.3,13.7,-13.7,7.3,28.3 -23,50,-17.2,-7.2,-7.2,-2.8,7.2,7.2 -63,0,-30,-30,-30,-5,-5,-5;fw2b1:contact=-45,45,-2.3,2.3 -23,50,10.3,14.8 -63,0,-63,-8;mjtdy:contact=-45,45,-8.7,8.7 -23,50,5,20 -63,0,-39,-8;ojxsz:contact=-45,45,-37,37 -23,50,-23,23 -63,0,0,0;s5nhg:contact=-45,45,-28.2,-7.2,13.8,-13.8,7.2,28.2 -23,50,-17.2,-7.2,-7.2,-2.8,7.2,7.2 -63,0,-63,-63,-63,-22.2,-22.2,-22.2;xkjmi:contact=-45,45,-16.7,16.7 -23,50,45,50 -63,0,-63,0;xkjmi:material=CPVC;33ng9:layout=1100,16.4,0,-3.3,-17.5,90,73,63;#=1yvhotr",
+  "touches": "0=0;1=0;2=0;3=0;4=0;5=0;6=0.88;6:33ng9=0.88",
+  "strength": "formed=",
+  "answer": "source=d1fu2x1r2166136261;axis=z;solid=3461634950;strength=659105551;up=[0,0,1];asked=1409443019;seconds=50"
+ },
+ "partBox": [
+  [-45,-23,-63],
+  [45,50,0]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Screw 1",
+   "faces": [
+    "wall_screws hole [0,1,0] from [-24.25,40,-31.25] to [-19.75,50,-26.75] 0t7z-c520-314-qt0a-dwsr-@h7p6"
+   ]
+  },
+  {
+   "name": "Screw 2",
+   "faces": [
+    "wall_screws hole [0,1,0] from [19.75,40,-31.25] to [24.25,50,-26.75] 0t7z-nsam-314-hvwd-8yvu-@ha09"
+   ]
+  },
+  {
+   "name": "Screw 3",
+   "faces": [
+    "wall_screws hole [0,1,0] from [19.75,40,-56.25] to [24.25,50,-51.75] 0t7z-em1k-314-dwsr-qt0a-@ig4b"
+   ]
+  },
+  {
+   "name": "Screw 4",
+   "faces": [
+    "wall_screws hole [0,1,0] from [-24.25,40,-56.25] to [-19.75,50,-51.75] 0t7z-lbb2-314-8yvu-hvwd-@b0qs"
+   ]
+  },
+  {
+   "name": "Wall left",
+   "faces": [
+    "body flat [0,1,0] from [-45,50,-63] to [-12,50,0] 0t7z-m3x4-98-10oi-@6ri4"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Wall right",
+   "faces": [
+    "body flat [0,1,0] from [12,50,-63] to [45,50,0] 0t7z-s0yb-98-5mjz-@6ri4"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Pull on the plug",
+   "faces": [
+    "nut_pocket flat [0,0,1] from [-7.85,-19.25,-12] to [7.85,-14.9,-12] 0t7z-d0tg-70-3yak-96zy-@is1z",
+    "nut_pocket flat [0,0,1] from [-7.85,-5.1,-12] to [7.85,-0.75,-12] 0t7z-stul-70-96zy-yb97-@is1z"
+   ],
+   "force": [0,0,"-200 N"],
+   "supports": false
+  }
+ ]
+}

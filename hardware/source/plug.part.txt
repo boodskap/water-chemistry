@@ -1,0 +1,20 @@
+partdown 3
+part "Probe plug" {
+  bought
+  designation "BNC plug on the probe's own cable"
+  mass 20 g
+  color "#a9adb3"
+  // rough: only the plug, its sleeve and the first piece of the cable are drawn
+  param cable_d = 5 mm in 3..6 mm "Cable"
+  param cable = 45 mm in 10..200 mm "Cable drawn"
+  sketch shell_plan on xy { shell = circle(d: 14.4 mm) - circle(d: 11.6 mm) }
+  shell = extrude(shell_plan, 12 mm)
+  sketch back_plan on xy(12 mm) { back = circle(d: 14.4 mm) }
+  back = extrude(back_plan, 3 mm)
+  sketch sleeve_plan on xy(15 mm) { sleeve = circle(d: 9 mm) }
+  sleeve = extrude(sleeve_plan, 14 mm)
+  sketch cable_plan on xy(29 mm) { cable = circle(d: cable_d) }
+  cable_piece = extrude(cable_plan, cable)
+  // It pushes onto the jack up to 1 mm from the flange
+  frame mouth = place(origin: [0, 0, -3.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,90 @@
+partdown 3
+part "Probe shelf" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#c9c4b6"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "PETG"
+  param width = 90 mm in 86..90 mm "Width"
+  param jack_d = 9.8 mm in 9..13.2 mm "Hole for a BNC jack"
+  param gland_d = 12.8 mm in 12..16 mm "Hole for the gland's thread"
+  param nut_room = 18.5 mm in 18..20 mm "Room for the nuts"
+  let web = 7 mm
+  let shelf = 19 mm
+  // The three jacks, left, right and front, and the temperature cable's gland behind them
+  let jacks = [[-21 mm, 0], [21 mm, 0], [0, -10 mm]]
+  let gland_at = [0, 12.5 mm]
+  let cheek_t = 8 mm
+  let drop = 63 mm
+  let front = 29 mm
+  let vee_at = 38 mm
+  let back = 50 mm
+
+  // Side view: a shelf for the housing and a plate behind it. It is printed upside down.
+  sketch side_view on yz(-width / 2) {
+    profile = polygon([[-23 mm, 0], [-23 mm, -shelf], [front - 8 mm, -shelf], [front, -shelf - 8 mm], [front, -drop], [back, -drop], [back, 0]])
+  }
+  body = extrude(side_view, width)
+  // Cheeks that carry the load from the front of the shelf down the plate, with room for a screwdriver between them
+  sketch cheek_plan on yz(width / 2 - cheek_t) {
+    outline = polygon([[-23 mm, -shelf + 1 mm], [-23 mm, -shelf - 6 mm], [front - 6 mm, -drop], [front + 1 mm, -drop], [front + 1 mm, -shelf + 1 mm]])
+  }
+  cheek = extrude(cheek_plan, cheek_t)
+  other_cheek = mirror(cheek, across: yz)
+  // Corners cut back like the housing's
+  sketch corner_plan on xy {
+    a = polygon([[-width / 2, -23 mm], [-width / 2 + 7 mm, -23 mm], [-width / 2, -16 mm]])
+    b = polygon([[width / 2, -23 mm], [width / 2 - 7 mm, -23 mm], [width / 2, -16 mm]])
+  }
+  corners = cut(corner_plan)
+  // V for an upright pipe from 15 to 34 mm across. The backs beside it lie flat on a wall.
+  sketch vee_plan on xy { vee = polygon([[0, vee_at], [16 mm, back + 4 mm], [-16 mm, back + 4 mm]]) }
+  vee = cut(vee_plan)
+  // Four M2.5 x 20 mm screws go up into the base's pilots. Their heads are sunk 4 mm
+  frame below = place(origin: [0, 0, -shelf], z: [0, 0, -1], x: [1, 0, 0])
+  sketch head_plan on below { heads = repeat(circle(d: 5.8 mm), at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]]) }
+  heads = cut(head_plan, depth: 4 mm)
+  screws = hole(body.top, at: [[-15 mm, 16 mm], [15 mm, 16 mm], [15 mm, -16 mm], [-15 mm, -16 mm]], d: 2.8 mm)
+  // Room for the jacks' nuts and solder pins, and for the gland's nut. The base closes it
+  sketch nut_plan on body.top { rooms = repeat(circle(d: nut_room), at: [jacks[0], jacks[1], jacks[2], gland_at]) }
+  nut_pocket = cut(nut_plan, depth: shelf - web)
+  // A shallow way for the wires to the case's cable hole. It stays shallow, so that the shelf stays stiff
+  sketch way_plan on body.top {
+    across_way = slot(from: jacks[0], to: jacks[1], width: 9 mm)
+    long_way = slot(from: jacks[2], to: gland_at, width: 9 mm)
+  }
+  wire_way = cut(way_plan, depth: 6 mm)
+  // why: the pocket prints upside down. These two thin steps let each layer bridge in straight lines, so it needs no supports
+  sketch bridge_plan on body.top {
+    strips = repeat(circle(d: nut_room) & rect(40 mm, jack_d), at: jacks)
+    strip = circle(d: nut_room, center: gland_at) & rect(40 mm, gland_d, center: gland_at)
+  }
+  first_bridge = cut(bridge_plan, depth: shelf - web + 0.2 mm)
+  sketch square_plan on body.top {
+    squares = repeat(rect(jack_d, jack_d), at: jacks)
+    square = rect(gland_d, gland_d, center: gland_at)
+  }
+  second_bridge = cut(square_plan, depth: shelf - web + 0.4 mm)
+  // Jacks and gland come up from below, sheltered by the shelf
+  jack_holes = hole(body.top, at: jacks, d: jack_d)
+  gland_hole = hole(body.top, at: gland_at, d: gland_d)
+  // Wall screws, sunk so that an ordinary length reaches the wall
+  frame wall_side = place(origin: [0, front, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch sink_plan on wall_side { sinks = repeat(circle(d: 9 mm), at: grid(center: [0, -41.5 mm], count: [2, 2], step: [44 mm, 25 mm])) }
+  sinks = cut(sink_plan, depth: 11 mm)
+  sketch wall_plan on wall_side { shanks = repeat(circle(d: 4.5 mm), at: grid(center: [0, -41.5 mm], count: [2, 2], step: [44 mm, 25 mm])) }
+  wall_screws = cut(wall_plan, depth: 40 mm)
+  // Tunnels for two cable ties up to 7.5 mm wide
+  sketch tie_plan on yz {
+    a = rect(3.2 mm, 8 mm, center: [33.4 mm, -12 mm])
+    b = rect(3.2 mm, 8 mm, center: [33.4 mm, -41.5 mm])
+  }
+  ties = cut(tie_plan)
+
+  frame seat = place(body.top, at: [0, 0])
+  frame vee_line = place(origin: [0, vee_at, -26 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame gland_seat = place(origin: [0, 12.5 mm, -shelf], z: [0, 0, -1], x: [1, 0, 0])
+  frame jack_left = place(origin: [-21 mm, 0, -shelf], z: [0, 0, -1], x: [1, 0, 0])
+  frame jack_right = place(origin: [21 mm, 0, -shelf], z: [0, 0, -1], x: [1, 0, 0])
+  frame jack_front = place(origin: [0, -10 mm, -shelf], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 30 mm, 0], z: [0, 0, 1])
+}

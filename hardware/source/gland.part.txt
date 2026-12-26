@@ -1,0 +1,20 @@
+partdown 3
+part "Cable gland PG7" {
+  bought
+  designation "PG7 nylon cable gland for 3 to 6.5 mm cable, with nut"
+  mass 5 g
+  color "#4a4d50"
+  param web = 7 mm in 2..8 mm "Wall that it holds"
+  // rough: sizes from sellers' drawings. Measure yours
+  sketch flange_plan on xy { hexagon = ngon(6, across: 15 mm) }
+  flange = extrude(flange_plan, 6 mm)
+  sketch dome_plan on xz { half = polygon([[3.4 mm, 6 mm], [7.3 mm, 6 mm], [7.3 mm, 15 mm], [5 mm, 20 mm], [3.4 mm, 20 mm]]) }
+  dome = revolve(dome_plan, axis: y)
+  sketch thread_plan on flange.bottom { thread = circle(d: 12.2 mm) }
+  thread = extrude(thread_plan, 11 mm)
+  sketch nut_plan on xy(-web) { nut = ngon(6, across: 15 mm) }
+  nut = extrude(nut_plan, 4 mm, down: true)
+  sketch bore_plan on xy(30 mm) { bore = circle(d: 6.8 mm) }
+  bore = cut(bore_plan)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

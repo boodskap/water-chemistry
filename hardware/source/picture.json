@@ -1,0 +1,217 @@
+{
+ "model": "model.json",
+ "out": "out",
+ "looks": {
+  "tray": "teal",
+  "shelf": "blue",
+  "panel": "solar_panel",
+  "battery": "lipo",
+  "radio": "pcb_black",
+  "lora": "pcb_black",
+  "board": "pcb",
+  "*_plug": "cream",
+  "heat_switch": "cream",
+  "gland": "dark",
+  "cable": "black",
+  "pole": "steel",
+  "jack_*": "metal",
+  "plug_*": "dark"
+ },
+ "cutaway": {
+  "cut": [
+   "base",
+   "hood",
+   "tray",
+   "shade",
+   "spacers",
+   "wire_sleeve",
+   "shelf",
+   "panel",
+   "gland"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": -2,
+   "remove": "-"
+  },
+  "view": [
+   0.45,
+   -1,
+   0.28
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "charges the battery",
+    "r"
+   ],
+   "hood": [
+    "Printed hood",
+    "sheds rain",
+    "l"
+   ],
+   "board": [
+    "Circuit board",
+    "amplifiers, converters",
+    "l"
+   ],
+   "lora": [
+    "XIAO + LoRa radio",
+    "sends the readings",
+    "r"
+   ],
+   "battery": [
+    "LiPo battery",
+    "under the tray",
+    "r"
+   ],
+   "shelf": [
+    "Probe shelf",
+    "on a pole or a wall",
+    "r"
+   ],
+   "jack_orp": [
+    "BNC jacks",
+    "one for each probe",
+    "l"
+   ],
+   "plug_orp": [
+    "ORP probe's plug",
+    "tape it against rain",
+    "l"
+   ],
+   "plug_ec": [
+    "Conductivity plug",
+    "kept apart from pH",
+    "r"
+   ],
+   "cable": [
+    "Temperature cable",
+    "through a gland",
+    "l"
+   ],
+   "pole": [
+    "Pole",
+    "two cable ties",
+    "r"
+   ]
+  }
+ },
+ "exploded": {
+  "hide": [
+   "pole"
+  ],
+  "view": [
+   0.6,
+   -1,
+   0.5
+  ],
+  "rows": [
+   "panel",
+   "shade",
+   [
+    "spacers",
+    "wire_sleeve"
+   ],
+   "hood",
+   [
+    "radio",
+    "lora"
+   ],
+   [
+    "battery_plug",
+    "solar_plug",
+    "heat_plug"
+   ],
+   "board",
+   "tray",
+   [
+    "battery",
+    "heat_switch"
+   ],
+   "base",
+   [
+    "jack_ph",
+    "jack_orp",
+    "jack_ec",
+    "gland"
+   ],
+   "shelf",
+   "cable",
+   [
+    "plug_ph",
+    "plug_orp",
+    "plug_ec"
+   ]
+  ],
+  "labels": {
+   "panel": [
+    "Solar panel",
+    "5 V, 60 mA, 68 × 37 mm"
+   ],
+   "shade": [
+    "Sunshade",
+    "printed"
+   ],
+   "spacers": [
+    "Spacers, wire sleeve",
+    "printed, air gap for cooling"
+   ],
+   "hood": [
+    "Hood",
+    "printed"
+   ],
+   "radio": [
+    "XIAO nRF52840",
+    "runs the program",
+    "r"
+   ],
+   "lora": [
+    "LoRa radio",
+    "Wio-SX1262, same kit",
+    "l"
+   ],
+   "board": [
+    "Circuit board",
+    "hardware/pcb",
+    "r"
+   ],
+   "tray": [
+    "Tray",
+    "printed"
+   ],
+   "battery": [
+    "LiPo battery",
+    "500 mAh, protected"
+   ],
+   "heat_switch": [
+    "Heat switch",
+    "KSD9700, 40 °C, N/C"
+   ],
+   "base": [
+    "Base",
+    "printed"
+   ],
+   "shelf": [
+    "Probe shelf",
+    "printed"
+   ],
+   "jack_orp": [
+    "Three BNC jacks",
+    "panel type, with nuts"
+   ],
+   "gland": [
+    "Cable gland",
+    "PG7, with its nut"
+   ],
+   "cable": [
+    "Temperature probe",
+    "NTC 10 k on a cable"
+   ],
+   "plug_ec": [
+    "Probe plugs",
+    "pH, ORP, conductivity"
+   ]
+  }
+ }
+}

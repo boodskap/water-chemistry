@@ -1,0 +1,12 @@
+partdown 3
+part "Temperature cable" {
+  bought
+  designation "Cable of the 10 k NTC probe, 3.5 to 5 mm across"
+  mass 60 g
+  color "#2b2d2f"
+  // rough: only the first piece is drawn. The jacket ends just above the gland
+  param length = 90 mm in 30..400 mm "Length drawn"
+  sketch plan on xy { jacket = circle(d: 4.5 mm) }
+  jacket = extrude(plan, length)
+  frame top = place(jacket.top, at: [0, 0])
+}

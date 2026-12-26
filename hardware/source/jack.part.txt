@@ -1,0 +1,24 @@
+partdown 3
+part "BNC jack" {
+  bought
+  designation "BNC jack for a panel, 50 ohm, solder type, with nut and solder tag"
+  mass 12 g
+  color "#c9ccd0"
+  // rough: common size of a 3/8 inch jack. Hole, thread and pin differ between makers, so measure yours
+  param web = 7 mm in 2..8 mm "Wall that it goes through"
+  sketch flange_plan on xy { disc = circle(d: 14.5 mm) }
+  flange = extrude(flange_plan, 2 mm)
+  sketch barrel_plan on flange.top { barrel = circle(d: 9.6 mm) }
+  barrel = extrude(barrel_plan, 9 mm)
+  sketch lug_plan on xz { lugs = rect(11 mm, 2 mm, center: [0, 7 mm]) }
+  lugs = extrude(lug_plan, 2 mm, both: true)
+  sketch mouth_plan on barrel.top { mouth = circle(d: 8.2 mm) - circle(d: 3 mm) }
+  mouth = cut(mouth_plan, depth: 8 mm)
+  sketch thread_plan on flange.bottom { thread = circle(d: 9.4 mm) }
+  thread = extrude(thread_plan, 11 mm)
+  sketch nut_plan on xy(-web) { nut = ngon(6, across: 12.7 mm) }
+  nut = extrude(nut_plan, 2.4 mm, down: true)
+  sketch pin_plan on thread.bottom { pin = circle(d: 2.2 mm) }
+  pin = extrude(pin_plan, 3 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}
